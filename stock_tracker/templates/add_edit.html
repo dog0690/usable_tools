@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h4 class="mb-3">{{ action }} Holding</h4>
+<form method="post" class="col-md-6">
+    <div class="mb-3">
+        <label for="ticker" class="form-label">Ticker Symbol</label>
+        <input type="text" class="form-control" id="ticker" name="ticker" placeholder="e.g. AAPL"
+               value="{{ holding['ticker'] if holding else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label for="shares" class="form-label">Shares</label>
+        <input type="number" step="any" min="0" class="form-control" id="shares" name="shares"
+               value="{{ holding['shares'] if holding else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label for="cost_basis" class="form-label">Average Cost Per Share ($)</label>
+        <input type="number" step="any" min="0" class="form-control" id="cost_basis" name="cost_basis"
+               value="{{ holding['cost_basis'] if holding else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label for="purchase_date" class="form-label">Purchase Date (optional)</label>
+        <input type="date" class="form-control" id="purchase_date" name="purchase_date"
+               value="{{ holding['purchase_date'] if holding and holding['purchase_date'] else '' }}">
+    </div>
+    <div class="mb-3">
+        <label for="notes" class="form-label">Notes (optional)</label>
+        <textarea class="form-control" id="notes" name="notes" rows="2">{{ holding['notes'] if holding and holding['notes'] else '' }}</textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">{{ action }}</button>
+    <a href="{{ url_for('index') }}" class="btn btn-link">Cancel</a>
+</form>
+{% endblock %}
