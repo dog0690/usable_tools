@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revenue Engine Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body>
+  <header>
+    <h1>Revenue Engine Tracker</h1>
+    <p>See how a company's revenue segments have grown over time.</p>
+  </header>
+
+  <main>
+    <form id="search-form">
+      <input type="text" id="ticker-input" placeholder="Enter a ticker (e.g. AAPL)" value="AAPL" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+
+    <div id="status"></div>
+
+    <div class="chart-container">
+      <canvas id="revenue-chart"></canvas>
+    </div>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
